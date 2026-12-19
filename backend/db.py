@@ -55,7 +55,7 @@ def init_db() -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 presentation_id INTEGER NOT NULL,
                 title TEXT NOT NULL,
-                item_type TEXT NOT NULL CHECK(item_type IN ('image', 'video', 'pdf', 'pptx', 'text')),
+                item_type TEXT NOT NULL CHECK(item_type IN ('image', 'video', 'pdf', 'pptx', 'text', 'web')),
                 file_path TEXT,
                 page_count INTEGER NOT NULL DEFAULT 1,
                 content_text TEXT NOT NULL DEFAULT '',
@@ -72,11 +72,11 @@ def init_db() -> None:
             """
         )
 
-        # Migrate existing items table if created before 'pptx' was added to CHECK constraint
+        # Migrate existing items table if created before 'pptx' or 'web' was added to CHECK constraint
         tbl_sql = conn.execute(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name='items'"
         ).fetchone()
-        if tbl_sql and "'pptx'" not in (tbl_sql[0] or ""):
+        if tbl_sql and ("'pptx'" not in (tbl_sql[0] or "") or "'web'" not in (tbl_sql[0] or "")):
             conn.executescript(
                 """
                 PRAGMA foreign_keys = OFF;
@@ -85,7 +85,7 @@ def init_db() -> None:
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     presentation_id INTEGER NOT NULL,
                     title TEXT NOT NULL,
-                    item_type TEXT NOT NULL CHECK(item_type IN ('image', 'video', 'pdf', 'pptx', 'text')),
+                    item_type TEXT NOT NULL CHECK(item_type IN ('image', 'video', 'pdf', 'pptx', 'text', 'web')),
                     file_path TEXT,
                     page_count INTEGER NOT NULL DEFAULT 1,
                     content_text TEXT NOT NULL DEFAULT '',

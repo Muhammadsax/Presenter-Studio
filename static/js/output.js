@@ -80,6 +80,21 @@
       return { node: div, fitClass };
     }
 
+    if (item.item_type === "web") {
+      let url = "";
+      try {
+        url = JSON.parse(item.content_text || "{}").url || "";
+      } catch {
+        url = (item.content_text || "").trim();
+      }
+      const iframe = document.createElement("iframe");
+      iframe.className = "web-iframe";
+      iframe.src = url;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      return { node: iframe, fitClass };
+    }
+
     if (item.item_type === "video") {
       const video = document.createElement("video");
       video.src = `/media/item/${item.id}`;

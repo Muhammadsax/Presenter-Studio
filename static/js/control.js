@@ -15,6 +15,7 @@
   };
   let editingPresId = null;
   let editingSlideId = null;
+  let editingWebId = null;
   let dragItemId = null;
   let lastLiveRenderKey = "";
   let navTarget = "preview"; // "preview" | "live"
@@ -66,6 +67,14 @@
       return JSON.parse(item.content_text || "{}");
     } catch {
       return { heading: item.title || "", body: item.content_text || "" };
+    }
+  }
+
+  function parseWeb(item) {
+    try {
+      return JSON.parse(item.content_text || "{}");
+    } catch {
+      return { url: (item.content_text || "").trim() };
     }
   }
 
@@ -129,6 +138,7 @@
     if (type === "video") return t("typeVideo");
     if (type === "pdf") return t("typePdf");
     if (type === "pptx") return t("typePptx");
+    if (type === "web") return t("typeWeb");
     return t("typeText");
   }
 
@@ -153,6 +163,9 @@
     prev: '<path d="M15 18l-6-6 6-6"/>',
     next: '<path d="M9 18l6-6-6-6"/>',
     eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    externalLink: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   };
 
   function icon(name) {
@@ -164,6 +177,7 @@
     if (type === "video") return icon("video");
     if (type === "pdf") return icon("pdf");
     if (type === "pptx") return icon("pptx");
+    if (type === "web") return icon("globe");
     return icon("text");
   }
 
@@ -258,7 +272,7 @@
           <div class="segment-actions-left">
             <button class="mini-btn" data-act="up" ${index === 0 ? "disabled" : ""} title="${t("moveUp")}">${icon("up")}</button>
             <button class="mini-btn" data-act="down" ${index === items.length - 1 ? "disabled" : ""} title="${t("moveDown")}">${icon("down")}</button>
-            ${item.item_type === "text" ? `<button class="mini-btn" data-act="edit">${icon("edit")}</button>` : ""}
+            ${(item.item_type === "text" || item.item_type === "web") ? `<button class="mini-btn" data-act="edit">${icon("edit")}</button>` : ""}
             <button class="mini-btn" data-act="delete" title="${t("deleteItem")}">${icon("trash")}</button>
           </div>
           <div class="segment-actions-right">
@@ -324,7 +338,11 @@
       return;
     }
     if (action === "edit") {
-      openSlideModal(item);
+      if (item.item_type === "web") {
+        openWebModal(item);
+      } else {
+        openSlideModal(item);
+      }
       return;
     }
     if (action === "delete") {
@@ -461,9 +479,30 @@
     } else if (item.item_type === "video") {
       previewViewport.innerHTML = `<video src="/media/item/${item.id}" controls muted playsinline style="width:100%;height:100%;"></video>`;
       previewControls.innerHTML = `<span style="font-size:12px;color:var(--text-muted);">${escapeHtml(item.title)} (Muted in Preview)</span>`;
+    } else if (item.item_type === "web") {
+      const cfg = parseWeb(item);
+      const url = cfg.url || "";
+      const editBtn = document.createElement("button");
+      editBtn.className = "btn btn-sm";
+      editBtn.innerHTML = `${icon("edit")} ${escapeHtml(t("editSlide"))}`;
+      editBtn.onclick = () => openWebModal(item);
+      previewHeaderActions.appendChild(editBtn);
+
+      previewViewport.innerHTML = `<iframe id="preview-web-frame" class="web-iframe" src="${escapeHtml(url)}" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      previewControls.innerHTML = `
+        <div class="control-group">
+          <button id="prev-web-reload" class="btn btn-sm">${icon("refresh")} ${escapeHtml(t("reloadWeb"))}</button>
+          <a class="btn btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${icon("externalLink")} ${escapeHtml(t("openExternalWeb"))}</a>
+        </div>
+        <span class="web-url-chip" title="${escapeHtml(url)}">${escapeHtml(url)}</span>
+      `;
+      document.getElementById("prev-web-reload").onclick = () => {
+        const frame = document.getElementById("preview-web-frame");
+        if (frame) frame.src = url;
+      };
     }
 
-    if (item.item_type !== "pdf" && item.item_type !== "pptx" && item.item_type !== "video") {
+    if (item.item_type !== "pdf" && item.item_type !== "pptx" && item.item_type !== "video" && item.item_type !== "web") {
       previewControls.innerHTML = `<span style="font-size:12px;color:var(--text-muted);">${escapeHtml(item.title)}</span>`;
     }
   }
@@ -558,6 +597,9 @@
       `;
     } else if (item.item_type === "video") {
       inner = `<video src="/media/item/${item.id}" muted preload="metadata" style="width:100%;height:100%;"></video>`;
+    } else if (item.item_type === "web") {
+      const cfg = parseWeb(item);
+      inner = `<iframe id="live-web-frame" class="web-iframe" src="${escapeHtml(cfg.url || "")}" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     }
 
     liveViewport.dataset.imgToken = String(Number(liveViewport.dataset.imgToken || "0") + 1);
@@ -604,6 +646,22 @@
       document.getElementById("vid-mute-btn").onclick = () => sendVideoCmd(vs.muted ? "unmute" : "mute");
       const seekBar = document.getElementById("vid-seek-bar");
       seekBar.onchange = () => sendVideoCmd("seek", Number(seekBar.value));
+      return;
+    }
+
+    if (item.item_type === "web") {
+      const cfg = parseWeb(item);
+      const url = cfg.url || "";
+      liveControls.innerHTML = `
+        <div class="control-group">
+          <button id="live-web-reload" class="btn btn-sm">${icon("refresh")} ${escapeHtml(t("reloadWeb"))}</button>
+        </div>
+        <span class="web-url-chip" title="${escapeHtml(url)}">${escapeHtml(url)}</span>
+      `;
+      document.getElementById("live-web-reload").onclick = () => {
+        const frame = document.getElementById("live-web-frame");
+        if (frame) frame.src = url;
+      };
       return;
     }
 
@@ -837,6 +895,47 @@
     await loadPresentations(activePresId);
     selectPreview(saved.id);
     closeModal("modal-slide");
+  });
+
+  // Web Link Modal
+  function openWebModal(item = null) {
+    editingWebId = item ? item.id : null;
+    const cfg = item ? parseWeb(item) : {};
+    document.getElementById("web-title-input").value = item ? item.title : "";
+    document.getElementById("web-url-input").value = cfg.url || "";
+    document.getElementById("web-modal-err").textContent = "";
+    openModal("modal-web");
+  }
+
+  document.getElementById("btn-add-web").addEventListener("click", () => openWebModal(null));
+
+  document.getElementById("btn-save-web").addEventListener("click", async () => {
+    if (!activePresId) return;
+    const title = document.getElementById("web-title-input").value.trim();
+    const url = document.getElementById("web-url-input").value.trim();
+    const errEl = document.getElementById("web-modal-err");
+    errEl.textContent = "";
+    try {
+      let saved;
+      if (editingWebId) {
+        saved = await api(`/api/items/${editingWebId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: title || undefined, url }),
+        });
+      } else {
+        saved = await api(`/api/presentations/${activePresId}/items/web`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, url }),
+        });
+      }
+      await loadPresentations(activePresId);
+      selectPreview(saved.id);
+      closeModal("modal-web");
+    } catch (err) {
+      errEl.textContent = t("invalidUrl");
+    }
   });
 
   // Settings Modal

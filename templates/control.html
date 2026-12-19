@@ -45,8 +45,9 @@
       <aside class="sidebar">
         <div class="sidebar-toolbar">
           <div class="sidebar-actions-row">
-            <button id="btn-add-files" class="btn btn-primary btn-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> <span data-i18n="addFiles">إرفاق ملفات</span></button>
+            <button id="btn-add-files" class="btn btn-primary btn-sm btn-span-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> <span data-i18n="addFiles">إرفاق ملفات</span></button>
             <button id="btn-add-text" class="btn btn-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> <span data-i18n="addTextSlide">شريحة نصية</span></button>
+            <button id="btn-add-web" class="btn btn-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span data-i18n="addWebLink">رابط موقع</span></button>
           </div>
           <input id="file-input" type="file" multiple accept="image/*,video/*,.pdf,.pptx" hidden />
           <div id="dropzone" class="dropzone" data-i18n="dropHint">اسحب الصور أو الفيديو أو PDF أو PowerPoint وأفلتها هنا</div>
@@ -198,6 +199,26 @@
       <div class="modal-footer">
         <button class="btn" data-close-modal="modal-slide" data-i18n="cancel">إلغاء</button>
         <button id="btn-save-slide" class="btn btn-primary" data-i18n="save">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web Link Modal -->
+  <div id="modal-web" class="modal-backdrop">
+    <div class="modal">
+      <h3 data-i18n="modalWebTitle">إضافة رابط موقع</h3>
+      <div class="form-field">
+        <label data-i18n="webTitleLabel">اسم الجزئية (اختياري)</label>
+        <input id="web-title-input" type="text" />
+      </div>
+      <div class="form-field">
+        <label data-i18n="webUrlLabel">رابط الموقع (URL)</label>
+        <input id="web-url-input" type="text" dir="ltr" placeholder="https://example.com" />
+      </div>
+      <div id="web-modal-err" class="form-error"></div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-web" data-i18n="cancel">إلغاء</button>
+        <button id="btn-save-web" class="btn btn-primary" data-i18n="save">حفظ</button>
       </div>
     </div>
   </div>

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 
 from flask import Blueprint, Response, current_app, jsonify, render_template, request, send_file
 
@@ -139,6 +140,41 @@ def create_blueprint() -> Blueprint:
         )
         return jsonify(item), 201
 
+    def _normalize_web_url(raw_url: str) -> tuple[str, str]:
+        url = (raw_url or "").strip()
+        if not url:
+            raise ValueError("URL is required")
+        lower = url.lower()
+        if lower.startswith(("javascript:", "data:", "vbscript:", "file:", "mailto:")):
+            raise ValueError("Invalid website URL")
+        if "://" not in url:
+            url = f"https://{url}"
+        parsed = urlparse(url)
+        host = parsed.hostname or ""
+        if parsed.scheme not in ("http", "https") or not host or ("." not in host and host != "localhost"):
+            raise ValueError("Invalid website URL")
+        return url, parsed.netloc
+
+    @bp.route("/api/presentations/<int:pres_id>/items/web", methods=["POST"])
+    def api_create_web_item(pres_id: int):
+        data = request.get_json(silent=True) or {}
+        try:
+            url, host = _normalize_web_url(data.get("url", ""))
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        title = (data.get("title") or "").strip() or host
+        web_payload = {"url": url}
+        item = db.create_item(
+            presentation_id=pres_id,
+            title=title,
+            item_type="web",
+            file_path=None,
+            page_count=1,
+            content_text=json.dumps(web_payload, ensure_ascii=False),
+            notes=data.get("notes", ""),
+        )
+        return jsonify(item), 201
+
     @bp.route("/api/items/<int:item_id>", methods=["PUT", "PATCH"])
     def api_update_item(item_id: int):
         data = request.get_json(silent=True) or {}
@@ -158,6 +194,12 @@ def create_blueprint() -> Blueprint:
                 if k in data:
                     cur[k] = data[k]
             content_text = json.dumps(cur, ensure_ascii=False)
+        elif existing["item_type"] == "web" and "url" in data:
+            try:
+                url, _ = _normalize_web_url(data.get("url", ""))
+            except ValueError as exc:
+                return jsonify({"error": str(exc)}), 400
+            content_text = json.dumps({"url": url}, ensure_ascii=False)
 
         updated = db.update_item(
             item_id=item_id,
