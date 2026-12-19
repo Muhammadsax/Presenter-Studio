@@ -143,8 +143,11 @@ def main() -> None:
             window_ctrl.move_output_to_screen(1, fullscreen=True)
         window_ctrl.start_display_watcher()
 
+    icon_file = db.BUNDLE_DIR / "static" / "img" / "app_icon.ico"
+    icon_arg = str(icon_file) if icon_file.exists() else None
+
     try:
-        webview.start(on_ready, debug=False)
+        webview.start(on_ready, debug=False, icon=icon_arg)
     finally:
         window_ctrl.shutting_down = True
         server.shutdown()
