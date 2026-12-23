@@ -124,8 +124,8 @@ def create_blueprint() -> Blueprint:
         slide_payload = {
             "heading": data.get("heading", ""),
             "body": data.get("body", ""),
-            "bg_color": data.get("bg_color", "#123747"),
-            "text_color": data.get("text_color", "#FFF7EE"),
+            "bg_color": data.get("bg_color", "#090D18"),
+            "text_color": data.get("text_color", "#F1F3FF"),
             "align": data.get("align", "center"),
             "font_scale": data.get("font_scale", "lg"),
         }

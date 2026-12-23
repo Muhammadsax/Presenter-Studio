@@ -441,7 +441,7 @@
       const cfg = parseSlide(item);
       previewViewport.innerHTML = `
         <div class="text-slide-view align-${cfg.align || "center"} scale-${cfg.font_scale || "lg"}"
-             style="background:${escapeHtml(cfg.bg_color || "#123747")};color:${escapeHtml(cfg.text_color || "#FFF7EE")};">
+             style="background:${escapeHtml(cfg.bg_color || "#090D18")};color:${escapeHtml(cfg.text_color || "#F1F3FF")};">
           ${cfg.heading ? `<div class="text-slide-heading">${escapeHtml(cfg.heading)}</div>` : ""}
           ${cfg.body ? `<div class="text-slide-body">${escapeHtml(cfg.body)}</div>` : ""}
         </div>
@@ -590,7 +590,7 @@
       const cfg = parseSlide(item);
       inner = `
         <div class="text-slide-view align-${cfg.align || "center"} scale-${cfg.font_scale || "lg"}"
-             style="background:${escapeHtml(cfg.bg_color || "#123747")};color:${escapeHtml(cfg.text_color || "#FFF7EE")};">
+             style="background:${escapeHtml(cfg.bg_color || "#090D18")};color:${escapeHtml(cfg.text_color || "#F1F3FF")};">
           ${cfg.heading ? `<div class="text-slide-heading">${escapeHtml(cfg.heading)}</div>` : ""}
           ${cfg.body ? `<div class="text-slide-body">${escapeHtml(cfg.body)}</div>` : ""}
         </div>
@@ -715,7 +715,7 @@
   // ---- Uploads ----
   function showToast(msg, isError = false) {
     uploadToast.textContent = msg;
-    uploadToast.style.color = isError ? "#ffb4a2" : "var(--preview-accent)";
+    uploadToast.style.color = isError ? "var(--danger)" : "var(--preview-accent)";
     uploadToast.style.background = isError ? "var(--live-bg)" : "var(--preview-bg)";
     uploadToast.classList.add("show");
     setTimeout(() => uploadToast.classList.remove("show"), 3200);
@@ -858,8 +858,8 @@
     document.getElementById("slide-title-input").value = item ? item.title : "";
     document.getElementById("slide-heading-input").value = cfg.heading || "";
     document.getElementById("slide-body-input").value = cfg.body || "";
-    document.getElementById("slide-bg-input").value = cfg.bg_color || "#123747";
-    document.getElementById("slide-color-input").value = cfg.text_color || "#FFF7EE";
+    document.getElementById("slide-bg-input").value = cfg.bg_color || "#090D18";
+    document.getElementById("slide-color-input").value = cfg.text_color || "#F1F3FF";
     document.getElementById("slide-align-input").value = cfg.align || "center";
     document.getElementById("slide-scale-input").value = cfg.font_scale || "lg";
     openModal("modal-slide");

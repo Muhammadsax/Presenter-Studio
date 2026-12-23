@@ -1,30 +1,32 @@
 :root {
-  --cyan: #35C6D0;
-  --orange: #F4512C;
-  --navy: #123747;
-  --ivory: #FFF7EE;
-  --navy-2: #1b4a5e;
-  --sand: #f1e3d3;
+  --mint: #43E0C0;
+  --lavender: #A6A3D4;
+  --cyan: var(--mint);
+  --navy: #090D18;
+  --ivory: #F1F3FF;
+  --navy-2: #151D30;
+  --sand: #C9CBE5;
 
   --font-display: 'Lalezar', 'Readex Pro', Tahoma, sans-serif;
   --font-body: 'Readex Pro', Tahoma, 'Segoe UI', sans-serif;
 
   --bg-app: var(--navy);
-  --bg-panel: #153f52;
+  --bg-panel: #101827;
   --bg-card: var(--navy-2);
-  --bg-hover: #225970;
-  --border: rgba(255, 247, 238, 0.14);
-  --border-strong: rgba(53, 198, 208, 0.38);
+  --bg-hover: #202C43;
+  --border: rgba(210, 218, 255, 0.14);
+  --border-strong: rgba(67, 224, 192, 0.38);
   --text-main: var(--ivory);
-  --text-muted: rgba(241, 227, 211, 0.75);
+  --text-muted: rgba(201, 203, 229, 0.76);
   --preview-accent: var(--cyan);
-  --preview-bg: rgba(53, 198, 208, 0.16);
-  --live-accent: var(--orange);
-  --live-bg: rgba(244, 81, 44, 0.18);
+  --preview-bg: rgba(67, 224, 192, 0.16);
+  --live-accent: var(--lavender);
+  --live-bg: rgba(166, 163, 212, 0.18);
   --green-accent: var(--cyan);
-  --amber-accent: #f7a23b;
+  --amber-accent: var(--lavender);
   --primary-btn: var(--cyan);
-  --primary-btn-hover: #49d4de;
+  --primary-btn-hover: #64EDD0;
+  --danger: #FF738F;
   --radius: 12px;
 }
 
@@ -77,14 +79,14 @@ html, body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(12, 38, 51, 0.5);
+  background: rgba(4, 8, 16, 0.55);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(53, 198, 208, 0.3);
+  background: rgba(67, 224, 192, 0.3);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(53, 198, 208, 0.55);
+  background: rgba(67, 224, 192, 0.55);
 }
 
 /* Studio Layout */
@@ -94,8 +96,8 @@ html, body {
   height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(53, 198, 208, 0.08), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 90% 100%, rgba(244, 81, 44, 0.07), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(67, 224, 192, 0.09), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 90% 100%, rgba(166, 163, 212, 0.08), transparent 65%),
     var(--bg-app);
 }
 
@@ -120,8 +122,8 @@ html, body {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--orange);
-  box-shadow: -3px 3px 0 var(--cyan);
+  background: linear-gradient(135deg, var(--mint), #14BFA8);
+  box-shadow: -3px 3px 0 var(--lavender);
   transform: rotate(-4deg);
   display: grid;
   place-items: center;
@@ -129,7 +131,7 @@ html, body {
   font-weight: 400;
   font-size: 20px;
   line-height: 1;
-  color: var(--ivory);
+  color: var(--navy);
   flex-shrink: 0;
   transition: transform 0.25s cubic-bezier(.3, 1.5, .5, 1);
 }
@@ -182,7 +184,7 @@ select, input[type="text"], input[type="color"], textarea {
 
 select:focus, input[type="text"]:focus, textarea:focus {
   border-color: var(--cyan);
-  box-shadow: 0 0 0 3px rgba(53, 198, 208, 0.18);
+  box-shadow: 0 0 0 3px rgba(67, 224, 192, 0.18);
 }
 
 .pres-select {
@@ -211,7 +213,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 
 .btn:hover {
   background: var(--bg-hover);
-  border-color: rgba(255, 247, 238, 0.28);
+  border-color: rgba(210, 218, 255, 0.28);
 }
 
 .btn:active {
@@ -232,19 +234,19 @@ select:focus, input[type="text"]:focus, textarea:focus {
   border-color: var(--cyan);
   color: var(--navy);
   font-weight: 700;
-  box-shadow: -3px 3px 0 rgba(12, 38, 51, 0.65);
+  box-shadow: -3px 3px 0 rgba(4, 8, 16, 0.65);
 }
 
 .btn-primary:hover {
   background: var(--primary-btn-hover);
   border-color: var(--primary-btn-hover);
   transform: translate(1px, -1px);
-  box-shadow: -4px 4px 0 rgba(12, 38, 51, 0.75);
+  box-shadow: -4px 4px 0 rgba(4, 8, 16, 0.75);
 }
 
 .btn-primary:active {
   transform: translate(-1px, 1px);
-  box-shadow: -1px 1px 0 rgba(12, 38, 51, 0.65);
+  box-shadow: -1px 1px 0 rgba(4, 8, 16, 0.65);
 }
 
 .btn-primary:disabled {
@@ -255,28 +257,28 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .btn-live-push {
-  background: var(--orange);
+  background: var(--mint);
   border: 0;
-  color: var(--ivory);
+  color: var(--navy);
   padding: 10px 26px;
   border-radius: 14px;
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 400;
   line-height: 1.2;
-  box-shadow: -4px 4px 0 var(--cyan);
+  box-shadow: -4px 4px 0 var(--lavender);
   transition: transform 0.2s cubic-bezier(.3, 1.5, .5, 1), box-shadow 0.2s, background 0.15s;
 }
 
 .btn-live-push:hover {
-  background: #ff5d38;
+  background: #64EDD0;
   transform: translate(2px, -2px);
-  box-shadow: -6px 6px 0 var(--cyan);
+  box-shadow: -6px 6px 0 var(--lavender);
 }
 
 .btn-live-push:active {
   transform: translate(-2px, 2px);
-  box-shadow: -2px 2px 0 var(--cyan);
+  box-shadow: -2px 2px 0 var(--lavender);
 }
 
 .btn-live-push:disabled {
@@ -287,14 +289,14 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .btn-danger {
-  background: rgba(244, 81, 44, 0.14);
-  border-color: rgba(244, 81, 44, 0.45);
-  color: #ffb4a2;
+  background: rgba(255, 115, 143, 0.14);
+  border-color: rgba(255, 115, 143, 0.45);
+  color: #FF9CAD;
 }
 
 .btn-danger:hover {
-  background: rgba(244, 81, 44, 0.28);
-  border-color: var(--orange);
+  background: rgba(255, 115, 143, 0.28);
+  border-color: var(--danger);
   color: var(--ivory);
 }
 
@@ -335,13 +337,13 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .dropzone {
-  border: 1.5px dashed rgba(53, 198, 208, 0.4);
+  border: 1.5px dashed rgba(67, 224, 192, 0.4);
   border-radius: var(--radius);
   padding: 10px;
   text-align: center;
   font-size: 12px;
   color: var(--text-muted);
-  background: rgba(18, 55, 71, 0.45);
+  background: rgba(9, 13, 24, 0.55);
   transition: border-color 0.15s, background 0.15s, color 0.15s;
   cursor: pointer;
 }
@@ -402,21 +404,21 @@ select:focus, input[type="text"]:focus, textarea:focus {
 
 .segment-card:hover {
   background: var(--bg-hover);
-  border-color: rgba(255, 247, 238, 0.28);
+  border-color: rgba(210, 218, 255, 0.28);
 }
 
 .segment-card.is-preview {
   border-color: var(--cyan);
-  background: rgba(53, 198, 208, 0.12);
+  background: rgba(67, 224, 192, 0.12);
 }
 
 .segment-card.is-live {
-  border-color: rgba(244, 81, 44, 0.75);
-  box-shadow: inset 3px 0 0 var(--orange);
+  border-color: rgba(166, 163, 212, 0.75);
+  box-shadow: inset 3px 0 0 var(--lavender);
 }
 
 [dir="rtl"] .segment-card.is-live {
-  box-shadow: inset -3px 0 0 var(--orange);
+  box-shadow: inset -3px 0 0 var(--lavender);
 }
 
 .segment-top {
@@ -486,14 +488,14 @@ select:focus, input[type="text"]:focus, textarea:focus {
 
 .badge-live {
   background: var(--live-bg);
-  color: #ffb4a2;
+  color: var(--lavender);
 }
 
 .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--lavender);
   animation: pulse 1.4s infinite;
 }
 
@@ -508,7 +510,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   justify-content: space-between;
   gap: 4px;
   padding-top: 5px;
-  border-top: 1px solid rgba(255, 247, 238, 0.08);
+  border-top: 1px solid rgba(210, 218, 255, 0.08);
 }
 
 .segment-actions-left,
@@ -523,7 +525,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   font-size: 11px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: rgba(18, 55, 71, 0.75);
+  background: rgba(9, 13, 24, 0.75);
   color: var(--text-muted);
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s, background 0.15s;
@@ -535,15 +537,15 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .mini-btn-live {
-  color: #ffb4a2;
-  border-color: rgba(244, 81, 44, 0.45);
-  background: rgba(244, 81, 44, 0.14);
+  color: var(--lavender);
+  border-color: rgba(166, 163, 212, 0.45);
+  background: rgba(166, 163, 212, 0.14);
 }
 
 .mini-btn-live:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--ivory);
+  background: var(--lavender);
+  border-color: var(--lavender);
+  color: var(--navy);
 }
 
 /* Dual Stage Area */
@@ -572,7 +574,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   border-radius: 16px;
   overflow: hidden;
   min-height: 0;
-  box-shadow: 0 10px 28px rgba(8, 25, 34, 0.35);
+  box-shadow: 0 10px 28px rgba(3, 6, 12, 0.45);
 }
 
 .monitor-card.preview-card {
@@ -580,17 +582,17 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .monitor-card.live-card {
-  border-top: 4px solid var(--orange);
+  border-top: 4px solid var(--lavender);
 }
 
 .monitor-card.preview-card.nav-active {
   border-color: var(--cyan);
-  box-shadow: 0 0 0 2px rgba(53, 198, 208, 0.25), 0 10px 28px rgba(8, 25, 34, 0.4);
+  box-shadow: 0 0 0 2px rgba(67, 224, 192, 0.25), 0 10px 28px rgba(3, 6, 12, 0.5);
 }
 
 .monitor-card.live-card.nav-active {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 2px rgba(244, 81, 44, 0.28), 0 10px 28px rgba(8, 25, 34, 0.4);
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 2px rgba(166, 163, 212, 0.28), 0 10px 28px rgba(3, 6, 12, 0.5);
 }
 
 .nav-target-btn {
@@ -600,15 +602,15 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .preview-card .nav-target-btn.is-active {
-  background: rgba(53, 198, 208, 0.22);
+  background: rgba(67, 224, 192, 0.22);
   border-color: var(--cyan);
   color: var(--cyan);
 }
 
 .live-card .nav-target-btn.is-active {
-  background: rgba(244, 81, 44, 0.22);
-  border-color: var(--orange);
-  color: #ffb4a2;
+  background: rgba(166, 163, 212, 0.22);
+  border-color: var(--lavender);
+  color: var(--lavender);
 }
 
 .monitor-header {
@@ -617,7 +619,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   justify-content: space-between;
   flex-wrap: wrap;
   padding: 10px 14px;
-  background: rgba(12, 38, 51, 0.55);
+  background: rgba(6, 10, 19, 0.65);
   border-bottom: 1.5px solid var(--border);
   gap: 8px 10px;
 }
@@ -661,7 +663,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .monitor-title.preview-title { color: var(--cyan); }
-.monitor-title.live-title { color: var(--orange); }
+.monitor-title.live-title { color: var(--lavender); }
 
 .monitor-subtitle {
   font-size: 11px;
@@ -671,7 +673,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 .monitor-viewport {
   position: relative;
   flex: 1;
-  background: #081820;
+  background: #050811;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -704,7 +706,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   flex-wrap: wrap;
   gap: 8px;
   padding: 9px 14px;
-  background: rgba(12, 38, 51, 0.45);
+  background: rgba(6, 10, 19, 0.55);
   border-top: 1.5px solid var(--border);
 }
 
@@ -716,25 +718,25 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .mode-btn.active-live {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--ivory);
+  background: var(--lavender);
+  border-color: var(--lavender);
+  color: var(--navy);
 }
 
 .mode-btn.active-blackout {
-  background: #081820;
+  background: #050811;
   border-color: var(--sand);
   color: var(--ivory);
 }
 
 .mode-btn.active-freeze {
-  background: rgba(247, 162, 59, 0.25);
+  background: rgba(166, 163, 212, 0.25);
   border-color: var(--amber-accent);
-  color: #ffe3b8;
+  color: #E3E1FF;
 }
 
 .mode-btn.active-standby {
-  background: rgba(53, 198, 208, 0.22);
+  background: rgba(67, 224, 192, 0.22);
   border-color: var(--cyan);
   color: var(--ivory);
 }
@@ -860,8 +862,8 @@ select:focus, input[type="text"]:focus, textarea:focus {
   font-weight: 600;
   padding: 10px 16px;
   border-radius: 999px;
-  background: rgba(53, 198, 208, 0.12);
-  border: 1px solid rgba(53, 198, 208, 0.3);
+  background: rgba(67, 224, 192, 0.12);
+  border: 1px solid rgba(67, 224, 192, 0.3);
 }
 
 .modal-confirm {
@@ -876,7 +878,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .form-error {
-  color: #ffb4a2;
+  color: #FF9CAD;
   font-size: 12px;
   min-height: 16px;
 }
@@ -918,7 +920,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 }
 
 .mode-overlay.standby {
-  background: radial-gradient(circle at 50% 40%, var(--navy-2) 0%, #0b222c 100%);
+  background: radial-gradient(circle at 50% 40%, var(--navy-2) 0%, #090D18 100%);
   color: var(--ivory);
 }
 
@@ -932,7 +934,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   font-size: 11px;
   padding: 4px 11px;
   border-radius: 999px;
-  box-shadow: -2px 2px 0 var(--orange);
+  box-shadow: -2px 2px 0 var(--lavender);
   z-index: 5;
 }
 
@@ -945,7 +947,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   background: var(--bg-panel);
   border: 1.5px solid var(--border-strong);
   border-radius: 16px;
-  box-shadow: -6px 6px 0 rgba(53, 198, 208, 0.35), 0 18px 40px rgba(8, 25, 34, 0.65);
+  box-shadow: -6px 6px 0 rgba(67, 224, 192, 0.35), 0 18px 40px rgba(3, 6, 12, 0.75);
   padding: 12px;
   z-index: 50;
   display: none;
@@ -973,7 +975,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(12, 38, 51, 0.84);
+  background: rgba(4, 8, 16, 0.88);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -996,7 +998,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: -8px 8px 0 var(--orange), 0 24px 60px rgba(8, 25, 34, 0.65);
+  box-shadow: -8px 8px 0 var(--lavender), 0 24px 60px rgba(3, 6, 12, 0.75);
 }
 
 .modal h3 {
@@ -1036,7 +1038,7 @@ select:focus, input[type="text"]:focus, textarea:focus {
 .video-seek {
   flex: 1;
   min-width: 90px;
-  accent-color: var(--orange);
+  accent-color: var(--lavender);
 }
 
 /* Output Stage Window (output.html) */
@@ -1103,8 +1105,8 @@ body.output-body.hide-cursor {
   text-align: center;
   padding: 8%;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(53, 198, 208, 0.14), transparent 70%),
-    radial-gradient(circle at 50% 40%, var(--navy-2) 0%, #091d26 100%);
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(67, 224, 192, 0.14), transparent 70%),
+    radial-gradient(circle at 50% 40%, var(--navy-2) 0%, #090D18 100%);
   color: var(--ivory);
 }
 
@@ -1114,7 +1116,7 @@ body.output-body.hide-cursor {
   margin: 0 0 0.3em;
   font-weight: 400;
   color: var(--cyan);
-  text-shadow: -3px 3px 0 rgba(244, 81, 44, 0.45);
+  text-shadow: -3px 3px 0 rgba(166, 163, 212, 0.45);
 }
 
 .standby-screen p {

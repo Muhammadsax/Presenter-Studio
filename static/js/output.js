@@ -71,8 +71,8 @@
       const align = cfg.align || "center";
       const scale = cfg.font_scale || "lg";
       div.className = `text-slide-view align-${align} scale-${scale}`;
-      div.style.background = cfg.bg_color || "#123747";
-      div.style.color = cfg.text_color || "#FFF7EE";
+      div.style.background = cfg.bg_color || "#090D18";
+      div.style.color = cfg.text_color || "#F1F3FF";
       div.innerHTML = `
         ${cfg.heading ? `<div class="text-slide-heading">${escapeHtml(cfg.heading)}</div>` : ""}
         ${cfg.body ? `<div class="text-slide-body">${escapeHtml(cfg.body)}</div>` : ""}

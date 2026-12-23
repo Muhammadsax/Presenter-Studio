@@ -130,7 +130,7 @@ def init_db() -> None:
                 '{"heading":"مرحباً بك في استوديو العرض",'
                 '"body":"يمكنك التنقل بين العناصر ومعاينتها هنا على شاشة اللابتوب\\n'
                 'دون أن تظهر على شاشة العرض الخارجية إلا عند الضغط على «بث للشاشة».",'
-                '"bg_color":"#0f172a","text_color":"#f8fafc","align":"center","font_scale":"lg"}'
+                '"bg_color":"#090D18","text_color":"#F1F3FF","align":"center","font_scale":"lg"}'
             )
             conn.execute(
                 """

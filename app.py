@@ -85,7 +85,7 @@ def main() -> None:
         width=1380,
         height=860,
         min_size=(960, 640),
-        background_color="#123747",
+        background_color="#090D18",
     )
 
     if has_second_screen:
